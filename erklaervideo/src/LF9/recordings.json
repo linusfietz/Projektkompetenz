@@ -1,0 +1,10 @@
+[
+  {"id":"01","speaker":"Erzähler","scene":"Timmy und Manuela werden vorgestellt","file":"Sprecher_Einleitung01.mp3","samples":673333,"pause":9},
+  {"id":"02","speaker":"Timmy","scene":"Timmy stellt seine Frage","file":"Timmy_Einleitung01.mp3","samples":374910,"pause":9},
+  {"id":"03","speaker":"Manuela","scene":"Manuela beginnt","file":"Manuelela_Einleitung01.mp3","samples":136673,"pause":14},
+  {"id":"04","speaker":"Manuela","scene":"Liquidität erklären","file":"02Liquiditätsplan.mp3","samples":751073,"pause":9},
+  {"id":"05","speaker":"Timmy","scene":"Umsatz bedeutet nicht automatisch Geld","file":"02LiquidiätsplanTimmy.mp3","samples":285885,"pause":9},
+  {"id":"06","speaker":"Manuela","scene":"Verkauf und Zahlungseingang","file":"Manuelea02Liqui02.mp3","samples":647001,"pause":10},
+  {"id":"07","speaker":"Erzähler","scene":"Liquiditätsplan der Heinrich KG","file":"Erzähler02liquit.mp3","samples":853891,"pause":11},
+  {"id":"08","speaker":"Timmy","scene":"Finanzierungslücke","file":"LiquiditätsplanTimmy02.mp3","samples":369894,"pause":38}
+]
