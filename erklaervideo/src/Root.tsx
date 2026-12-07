@@ -5,11 +5,13 @@ import { INTRO } from "./HeinrichExteriorIntro/motion";
 import { Composition } from "remotion";
 import { DesignPreview } from "./DesignPreview";
 import { MyComposition } from "./Composition";
+import { LF9Compositions } from "./LF9";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <MyComposition />
+      <LF9Compositions />
       <Composition
         id="HeinrichOfficePreview"
         component={HeinrichOfficePreview}
