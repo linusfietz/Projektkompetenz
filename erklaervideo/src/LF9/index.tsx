@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentType } from "react";
-import { AbsoluteFill, Composition, Folder, Html5Audio, Sequence, staticFile, useCurrentFrame, useDelayRender } from "remotion";
+import { AbsoluteFill, Composition, Folder, getStaticFiles, Html5Audio, Sequence, staticFile, useCurrentFrame, useDelayRender, useRemotionEnvironment } from "remotion";
 import { HandoffScene, IntroductionScene, TimmyQuestionScene } from "./OfficeScenes";
 import { BalanceScene, GapScene } from "./PlanScenes";
 import { DefinitionScene, PaymentScene, SaleScene } from "./StudioScenes";
@@ -57,16 +57,17 @@ const Scene = ({ timing, tracks }: { timing: SceneTiming; tracks?: MouthTracks }
   return (
     <>
       <Content {...{ frame, mouth, timing }} />
-      <Sequence durationInFrames={timing.audioFrames} layout="none">
-        <Html5Audio src={audioPath(`${timing.id}.wav`)} />
-      </Sequence>
+      {tracks && (
+        <Sequence durationInFrames={timing.audioFrames} layout="none">
+          <Html5Audio src={audioPath(`${timing.id}.wav`)} />
+        </Sequence>
+      )}
     </>
   );
 };
 
 type FilmProps = { first: number; last: number };
-const Film = ({ first, last }: FilmProps) => {
-  const tracks = useMouthTracks();
+const FilmSequence = ({ first, last, tracks }: FilmProps & { tracks?: MouthTracks }) => {
   const section = timeline.slice(first, last);
   return (
     <AbsoluteFill>
@@ -77,6 +78,31 @@ const Film = ({ first, last }: FilmProps) => {
         </Sequence>
       ))}
     </AbsoluteFill>
+  );
+};
+
+const FilmWithAudio = (props: FilmProps) => {
+  const tracks = useMouthTracks();
+  return <FilmSequence {...props} tracks={tracks} />;
+};
+
+const Film = (props: FilmProps) => {
+  const { isStudio } = useRemotionEnvironment();
+  const files = new Set(getStaticFiles().map((file) => file.name));
+  const hasAudio = files.has("lf9-private/mouth.json") &&
+    timeline.slice(props.first, props.last).every(({ id }) =>
+      files.has(`lf9-private/${id}.wav`),
+    );
+
+  if (hasAudio || !isStudio) return <FilmWithAudio {...props} />;
+  return (
+    <>
+      <FilmSequence {...props} />
+      <div style={{
+        position: "absolute", bottom: 18, right: 24, padding: "10px 18px",
+        borderRadius: 9, background: "#0F2E57", color: "white", font: "24px Arial, sans-serif",
+      }}>Studio-Vorschau ohne Ton · Private Audiodateien fehlen</div>
+    </>
   );
 };
 

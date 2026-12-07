@@ -15,6 +15,8 @@ npm run dev
 
 Das Skript prüft die tatsächliche Samplezahl, gleicht Pegel mit konstanter Verstärkung bei maximal −2 dBTP an und schreibt die lokalen Stimmspuren samt Mundformen nach `public/lf9-private/`. Die zusammengeführte Audiospur liegt standardmäßig unter `out/LF9_01_02_Tonspur.wav`. Die Original-MP3s bleiben separat erhalten. Die kurzen Leerstellen der Aufnahmen wurden vollständig beibehalten. Es gibt keine Änderung an Tonhöhe oder Tempo und keine Musik oder zusätzlichen Stimmen.
 
+Ein bereits vorbereitetes Paket mit `01.wav` bis `08.wav` und `mouth.json` kann direkt nach `public/lf9-private/` entpackt werden. Lade Studio anschließend neu. Ohne diese Dateien bietet Studio eine stumme Vorschau. Der Videoexport benötigt die vorbereiteten Tondateien.
+
 ## Zeitplan der Gesamtkomposition
 
 Start und Ende der Audiospalten beziehen sich jeweils auf die ganze verwendete Aufnahme einschließlich ihrer natürlichen Pausen. Szenenenden sind exklusiv. Zwischen den Aufnahmen liegen je nach Szene neun bis vierzehn zusätzliche Frames. Nach Audio 08 bleibt die Schlussfrage weitere 38 Frames stehen.
