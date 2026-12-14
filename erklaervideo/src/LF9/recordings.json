@@ -4,7 +4,7 @@
   {"id":"04","speaker":"Manuela","scene":"Liquidität erklären","file":"02.1 Manuela.m4a","seconds":15.34},
   {"id":"05","speaker":"Timmy","scene":"Umsatz bedeutet nicht automatisch Geld","file":"02.1 Timmy.mp3","seconds":4.44},
   {"id":"06","speaker":"Manuela","scene":"Verkauf und Zahlungseingang","file":"02.2 Manuela.m4a","seconds":13.31},
-  {"id":"07","speaker":"Erzähler","scene":"Liquiditätsplan der Heinrich KG","file":"02.1 Erzähler.m4a","seconds":18.97},
+  {"id":"07","speaker":"Erzähler","scene":"Liquiditätsplan der Heinrich KG","file":"02.1 Erzähler.m4a","seconds":16.13,"limitPeaks":true},
   {"id":"08","speaker":"Timmy","scene":"Finanzierungslücke","file":"2.2 Timmy.mp3","seconds":6.11},
   {"id":"09","speaker":"Manuela","scene":"Maßnahmen zur Liquiditätssicherung","file":"03.1 Manuela.m4a","seconds":19.58},
   {"id":"10","speaker":"Erzähler","scene":"Finanzierungsmöglichkeiten und Rücklagen","file":"03.1 Erzähler.m4a","seconds":13.70}

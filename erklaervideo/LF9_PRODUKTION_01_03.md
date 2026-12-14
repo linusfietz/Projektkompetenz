@@ -48,6 +48,12 @@ Für diesen Schnitt wurden die neun Originalaufnahmen importiert und mit dem Wor
 
 Die zusammenhängende WAV-Tonspur misst rund −16 LUFS integriert bei −1,10 dBTP.
 
-### Offener Abgleich der Januarzahl
+### Audiokorrektur in Kapitel 02
 
-Zwei lokale Spracherkennungsmodelle transkribieren den Januar-Endbestand in `02.1 Erzähler.m4a` als 544.500 €. Laut Sprecher-Skript und Rechnung sind es 144.500 € (530.000 € + 5.437.500 € − 5.823.000 €). Die Tabelle verwendet den fachlich korrekten Wert. Der Originalton bleibt erhalten. Bitte die Stelle vor der Abgabe abhören und bei Bedarf den Erzählerclip ersetzen.
+Die neue Aufnahme `2.1 Erzähler.m4a` ersetzt vollständig die bisherige Datei am bestehenden Pfad `lf9-originals/02.1 Erzähler.m4a`. Die bereinigte Aufnahme dauert 16,130 Sekunden (774.240 Samples) und misst rund −16 LUFS. Sie beginnt in der Gesamtfolge bei 51,673 Sekunden. Szene 08 und alle folgenden Szenen beginnen 2,085 Sekunden früher. Die übrigen Originale und bereinigten Einzelspuren sind bytegleich mit der vorherigen Fassung.
+
+Die Zahlenanimation folgt den aus der Aufnahme abgeleiteten Wortmarken. Der Januar-Endbestand erscheint beim gesprochenen Betrag, rund 10,22 Sekunden nach Szenenbeginn.
+
+### Offener Abgleich des Januar-Anfangsbestands
+
+Zwei lokale Spracherkennungsmodelle bestätigen den korrigierten Januar-Endbestand von **144.500 €**. Beide transkribieren den Januar-Anfangsbestand der Ersatzaufnahme als **350.000 €**. Der fachlich richtige Anfangsbestand ist **530.000 €**. Mit den Einzahlungen von 5.437.500 € und den Auszahlungen von 5.823.000 € ergibt er den Endbestand von 144.500 €. Der Liquiditätsplan verwendet diese fachlich korrekten Werte. Vor der Abgabe ist die gesprochene Anfangszahl abzuhören und gegebenenfalls neu aufzunehmen.

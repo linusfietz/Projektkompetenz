@@ -26,6 +26,8 @@ export const makeTimeline = (tracks?: PreparedTrack[], first = 0, last = recordi
 
 export type SceneTiming = ReturnType<typeof makeTimeline>[number];
 
+export const balanceSeconds = recordings.find(({ id }) => id === "07")!.seconds;
+
 export const totalFrames = (scenes: SceneTiming[]) =>
   scenes[scenes.length - 1].end - scenes[0].start;
 
@@ -36,7 +38,8 @@ export const cue = {
   definition: { ability: 1.30, funds: 2.98, bill: 5.24, complete: 6.90, timely: 7.98, paid: 8.76, cash: 12.24, bank: 14.50 },
   sale: { furniture: 1.32, sold: 2.12, bank: 3.64, doubt: 3.92 },
   payment: { sale: 1.50, open: 2.58, later: 3.70, distinction: 4.52, plan: 6.30, inflow: 9.58, outflow: 10.58, due: 11.96 },
-  balance: { january: 1.68, opening: 3.18, inflow: 6.94, outflow: 8.40, result: 11.08, carry: 14.06, february: 15.94 },
+  // Onsets in the replacement narration after the 350 ms head trim.
+  balance: { january: 1.55, opening: 2.80, inflow: 6.20, outflow: 7.45, result: 10.22, carry: 12.77, february: 15.50 },
   measures: { categories: [1.4, 3.2, 5.0], inflow: [7.6, 9.6, 11.6], outflow: [14.1, 15.8, 17.5] },
   funding: { options: [1.5, 4.5, 7.1, 9.6], recap: 12.0 },
   gap: { focus: 1.02, amount: 2.62, question: 4.42 },

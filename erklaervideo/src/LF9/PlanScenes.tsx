@@ -3,7 +3,7 @@ import { Icon } from "./Icons";
 import { Card, Lesson, Reveal } from "./Layout";
 import { euros, liquidityPlan } from "./liquidity-plan";
 import { colors, rise } from "./motion";
-import { atSecond as s, cue } from "./timeline";
+import { atSecond as s, balanceSeconds, cue } from "./timeline";
 
 const [january, february] = liquidityPlan;
 const c = cue.balance;
@@ -121,7 +121,7 @@ const PlanLayout = ({ frame, gap, mouth, manuelaFrame }: {
       </div>
       {gap === undefined ? (
         <div style={{ position: "absolute", left: 1515, top: 341, width: 292,
-          opacity: rise(frame, s(c.carry)) * (1 - rise(frame, s(18.97) - 15, 13)) }}>
+          opacity: rise(frame, s(c.carry)) * (1 - rise(frame, s(balanceSeconds) - 15, 13)) }}>
           <Card style={{ padding: "23px 20px", display: "grid", gap: 9, lineHeight: 1.21, borderTop: `6px solid ${colors.teal}` }}>
             <span style={{ fontSize: 30, fontWeight: 800 }}>Endbestand Januar</span>
             <span style={{ fontSize: 39, color: colors.tealDark }}>↓</span>
@@ -159,7 +159,7 @@ const PlanLayout = ({ frame, gap, mouth, manuelaFrame }: {
 
 export const BalanceScene = ({ frame }: { frame: number }) => <PlanLayout frame={frame} mouth={0} />;
 export const GapScene = ({ frame, mouth }: { frame: number; mouth: number }) =>
-  <PlanLayout frame={s(18.97) + frame} gap={frame} mouth={mouth} />;
+  <PlanLayout frame={s(balanceSeconds) + frame} gap={frame} mouth={mouth} />;
 
 export const MeasuresOpening = ({ frame, mouth }: { frame: number; mouth: number }) =>
-  <PlanLayout frame={s(18.97) + s(6.11)} gap={s(6.11)} manuelaFrame={frame} mouth={mouth} />;
+  <PlanLayout frame={s(balanceSeconds) + s(6.11)} gap={s(6.11)} manuelaFrame={frame} mouth={mouth} />;

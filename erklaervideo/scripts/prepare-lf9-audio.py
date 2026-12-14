@@ -85,7 +85,7 @@ def wave_file(path, pcm, stereo=False):
         target.writeframes(pcm.tobytes())
 
 
-def processing_filters(path, cut):
+def processing_filters(path, cut, limit_peaks):
     filters = []
     if cut is not None:
         start, end = cut
@@ -95,6 +95,9 @@ def processing_filters(path, cut):
     filters.append("aformat=channel_layouts=mono")
     if path.name != CLEAN_INTRO:
         filters.extend(["highpass=f=75", "afftdn=nr=6:nf=-44"])
+    if limit_peaks:
+        # Preserve timing while reducing peaks that would otherwise restrict gain.
+        filters.append("alimiter=limit=0.32:attack=3:release=60:level=false:latency=true")
     return ",".join(filters)
 
 
@@ -133,7 +136,7 @@ def main():
     for entry, name in zip(recordings, names):
         identity = entry["id"]
         path = originals[name]
-        filters = processing_filters(path, cuts.get(identity))
+        filters = processing_filters(path, cuts.get(identity), entry.get("limitPeaks", False))
         gain = measure(path, filters)
         pcm = decode(path, filters, gain)
         if len(pcm) < SAMPLES_PER_FRAME:
