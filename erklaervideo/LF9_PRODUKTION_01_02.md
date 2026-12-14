@@ -1,3 +1,5 @@
+> Historischer Produktionsstand. Für den aktuellen Schnitt und Audioimport gilt [Produktion 01–03](LF9_PRODUKTION_01_03.md).
+
 # LF9 Produktion 01–02
 
 Remotion-Produktion der Einleitung und des Liquiditätsplans der Heinrich KG. Alle drei Ausgaben und die separat renderbaren Einzelszenen arbeiten mit 1920 × 1080 Pixeln und 30 Bildern pro Sekunde.

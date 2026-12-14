@@ -1,7 +1,7 @@
 import { AbsoluteFill } from "remotion";
 import { Character, type Role } from "./Character";
 import { Arrow, Icon, type IconName } from "./Icons";
-import { Card, ChapterTransition, IconCard, Lesson, Reveal } from "./Layout";
+import { Card, IconCard, Lesson, Reveal } from "./Layout";
 import { colors, rise } from "./motion";
 import { atSecond as s, cue } from "./timeline";
 
@@ -52,7 +52,6 @@ export const DefinitionScene = ({ frame, mouth }: { frame: number; mouth: number
           <span style={{ fontSize: 40, fontWeight: 800, color: colors.green }}>Vollständig und fristgerecht bezahlt</span>
         </Card>
       </Reveal>
-      <ChapterTransition frame={frame} at={0} direction="in" />
     </Lesson>
   );
 };

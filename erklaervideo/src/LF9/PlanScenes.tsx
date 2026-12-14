@@ -3,7 +3,7 @@ import { Icon } from "./Icons";
 import { Card, Lesson, Reveal } from "./Layout";
 import { euros, liquidityPlan } from "./liquidity-plan";
 import { colors, rise } from "./motion";
-import { atSecond as s, cue, timeline } from "./timeline";
+import { atSecond as s, cue } from "./timeline";
 
 const [january, february] = liquidityPlan;
 const c = cue.balance;
@@ -33,7 +33,7 @@ const MoneyCell = ({ value, frame, at, row, warning }: {
         : isClosing && value < 0 ? `rgba(218,65,75,${warning * 0.13})` : undefined,
       borderTop: `2px solid ${colors.blue}`,
     }}>
-      <span style={{ display: "inline-block", opacity: rise(frame, at, 9) }}>{euros(value)}</span>
+      <span style={{ display: "inline-block", opacity: isClosing && value < 0 ? warning : rise(frame, at, 9) }}>{euros(value)}</span>
     </td>
   );
 };
@@ -80,7 +80,7 @@ const BalanceTable = ({ frame, warning }: { frame: number; warning: number }) =>
   );
 };
 
-const Formula = ({ frame }: { frame: number }) => {
+const Formula = ({ frame, warning }: { frame: number; warning: number }) => {
   const feb = frame >= februaryTimes[0];
   const month = feb ? february : january;
   const [opening, inflow, outflow, closing] = feb ? februaryTimes : januaryTimes;
@@ -96,7 +96,7 @@ const Formula = ({ frame }: { frame: number }) => {
         <div style={{ fontSize: 26, fontWeight: 800, color: colors.inkMuted, marginBottom: 14 }}>{month.label}</div>
         <div style={{ display: "flex", gap: 20, fontSize: 47, fontWeight: 800, alignItems: "baseline", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
           {terms.map(({ time, sign, value }) => (
-            <span key={sign} style={{ opacity: rise(frame, time, 9), color: sign === "=" ? (feb ? colors.red : colors.tealDark) : colors.navy }}>
+            <span key={sign} style={{ opacity: feb && sign === "=" ? warning : rise(frame, time, 9), color: sign === "=" ? (feb ? colors.red : colors.tealDark) : colors.navy }}>
               {sign && <span style={{ marginRight: 17 }}>{sign}</span>}{euros(value)}
             </span>
           ))}
@@ -106,20 +106,22 @@ const Formula = ({ frame }: { frame: number }) => {
   );
 };
 
-const PlanLayout = ({ frame, gap, mouth }: { frame: number; gap?: number; mouth: number }) => {
+const PlanLayout = ({ frame, gap, mouth, manuelaFrame }: {
+  frame: number; gap?: number; mouth: number; manuelaFrame?: number;
+}) => {
   const warning = gap === undefined ? 0 : rise(gap, s(gapCue.focus), 13);
-  const question = gap === undefined ? 0 : rise(gap, s(gapCue.question), 13);
+  const formulaFade = gap === undefined ? 0 : rise(gap, s(gapCue.question) - 8, 8);
   return (
     <Lesson title="Liquiditätsplan der Heinrich KG">
       <Reveal frame={frame} at={0} style={{ position: "absolute", left: 108, top: 229 }}>
         <BalanceTable frame={frame} warning={warning} />
       </Reveal>
-      <div style={{ opacity: 1 - question }}>
-        <Formula frame={frame} />
+      <div style={{ opacity: 1 - formulaFade }}>
+        <Formula frame={frame} warning={warning} />
       </div>
       {gap === undefined ? (
         <div style={{ position: "absolute", left: 1515, top: 341, width: 292,
-          opacity: rise(frame, s(c.carry)) * (1 - rise(frame, timeline[6].duration - 15, 13)) }}>
+          opacity: rise(frame, s(c.carry)) * (1 - rise(frame, s(18.97) - 15, 13)) }}>
           <Card style={{ padding: "23px 20px", display: "grid", gap: 9, lineHeight: 1.21, borderTop: `6px solid ${colors.teal}` }}>
             <span style={{ fontSize: 30, fontWeight: 800 }}>Endbestand Januar</span>
             <span style={{ fontSize: 39, color: colors.tealDark }}>↓</span>
@@ -129,7 +131,11 @@ const PlanLayout = ({ frame, gap, mouth }: { frame: number; gap?: number; mouth:
       ) : (
         <>
           <Reveal frame={gap} at={0} style={{ position: "absolute", left: 1548, top: 392, width: 296, height: 626 }}>
-            <Character role="Timmy" frame={gap} mouth={mouth} expression="worried" facing="left" gesture="ask" gestureAt={s(gapCue.question)} />
+            {manuelaFrame === undefined
+              ? <Character role="Timmy" frame={gap} mouth={mouth} expression="worried" facing="left"
+                  gesture="ask" gestureAt={s(gapCue.question)} />
+              : <Character role="Manuela" frame={manuelaFrame} mouth={mouth} expression="smile"
+                  facing="left" gesture="explain" gestureAt={0} />}
           </Reveal>
           <Reveal frame={gap} at={s(gapCue.amount)} style={{ position: "absolute", left: 1506, top: 229, width: 308 }}>
             <Card style={{ padding: "14px 18px 17px", background: colors.redLight, borderColor: "#EDB7BB", color: colors.red }}>
@@ -153,4 +159,7 @@ const PlanLayout = ({ frame, gap, mouth }: { frame: number; gap?: number; mouth:
 
 export const BalanceScene = ({ frame }: { frame: number }) => <PlanLayout frame={frame} mouth={0} />;
 export const GapScene = ({ frame, mouth }: { frame: number; mouth: number }) =>
-  <PlanLayout frame={timeline[6].duration + frame} gap={frame} mouth={mouth} />;
+  <PlanLayout frame={s(18.97) + frame} gap={frame} mouth={mouth} />;
+
+export const MeasuresOpening = ({ frame, mouth }: { frame: number; mouth: number }) =>
+  <PlanLayout frame={s(18.97) + s(6.11)} gap={s(6.11)} manuelaFrame={frame} mouth={mouth} />;
