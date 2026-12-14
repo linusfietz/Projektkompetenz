@@ -44,6 +44,10 @@ Die Renderbefehle setzen den erfolgreichen Audioimport voraus. Die zusammenhäng
 
 Die visuellen Szenen orientieren sich am bereitgestellten Produktionsauftrag und nutzen die Figuren und Kulissen des bestehenden Produktionsbranches. Die Rechnung ergibt 144.500 € im Januar und −42.200 € im Februar. Die Beispiele in Kapitel 03 zeigen Handlungsmöglichkeiten, ohne einen geschlossenen Fehlbetrag zu behaupten.
 
-Für diesen Schnitt wurden die neun Originalaufnahmen importiert und mit dem Word-Skript abgeglichen. Die lokale Spracherkennung bestätigt „Liquidität bedeutet Zahlungsfähigkeit“ als ersten Satz in Aufnahme 04. Die Überblendung beginnt 96 ms nach dem geschnittenen Aufnahmebeginn. Die Marke basiert auf dem gemessenen Sprachsignal. Die übrigen Einblendungen sind anhand des Drehbuchs gesetzt und an die Aufnahmedauern angepasst. Eine vollständige manuelle Hör- und Synchronkontrolle steht aus.
+Für diesen Schnitt wurden die neun Originalaufnahmen importiert und mit dem Word-Skript abgeglichen. Die lokale Spracherkennung bestätigt „Liquidität bedeutet Zahlungsfähigkeit“ als ersten Satz in Aufnahme 04. Die Überblendung beginnt 90 ms nach dem geschnittenen Aufnahmebeginn. Die Marke basiert auf dem gemessenen Sprachsignal. Die übrigen Einblendungen sind anhand des Drehbuchs gesetzt und an die Aufnahmedauern angepasst. Eine vollständige manuelle Hör- und Synchronkontrolle steht aus.
 
-Die zusammenhängende WAV-Tonspur misst −16,18 LUFS integriert bei −1,10 dBTP. Schnittliste, Samplegrenzen und die bereinigten WAV-Dateien bleiben mitsamt den vertonten Exporten im privaten Arbeitsbereich.
+Die zusammenhängende WAV-Tonspur misst rund −16 LUFS integriert bei −1,10 dBTP. Schnittliste, Samplegrenzen und die bereinigten WAV-Dateien bleiben mitsamt den vertonten Exporten im privaten Arbeitsbereich.
+
+### Offener Abgleich der Januarzahl
+
+Zwei lokale Spracherkennungsmodelle transkribieren den Januar-Endbestand in `02.1 Erzähler.m4a` als 544.500 €. Laut Sprecher-Skript und Rechnung sind es 144.500 € (530.000 € + 5.437.500 € − 5.823.000 €). Die Tabelle verwendet den fachlich korrekten Wert. Der Originalton bleibt erhalten. Bitte die Stelle vor der Abgabe abhören und bei Bedarf den Erzählerclip ersetzen.
