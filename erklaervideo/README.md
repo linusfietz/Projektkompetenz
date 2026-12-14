@@ -9,7 +9,7 @@
   </a>
 </p>
 
-Welcome to your Remotion project!
+Die Produktion startet mit Ton direkt aus dem Checkout. Dateien, Startbefehl und Download stehen in der [Produktionsdokumentation 01–03](LF9_PRODUKTION_01_03.md).
 
 ## Commands
 

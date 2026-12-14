@@ -1,14 +1,13 @@
-import { Icon } from "./Icons";
-import { Card, ChapterTransition, Office, PersonCard, Reveal, SpeechChip } from "./Layout";
+import { Office, PersonCard, Reveal, SpeechChip } from "./Layout";
 import { PositionedFigure } from "./StudioScenes";
-import { colors, hold, rise } from "./motion";
-import { atSecond as s, cue, timeline, type SceneTiming } from "./timeline";
+import { hold, rise } from "./motion";
+import { atSecond as s, cue, type SceneTiming } from "./timeline";
 
 type Props = { frame: number; mouth: number; timing: SceneTiming };
 
 const positions = { Timmy: 1063, Manuela: 1507 };
 
-export const IntroductionScene = ({ frame }: Props) => {
+export const IntroductionScene = ({ frame, timing }: Props) => {
   const c = cue.intro;
   return (
     <Office frame={frame}>
@@ -18,7 +17,7 @@ export const IntroductionScene = ({ frame }: Props) => {
         opacity={rise(frame, s(c.manuela), 15)} />
       <PersonCard role="Timmy" year={2} x={1086} opacity={hold(frame, s(c.timmy), s(c.liquidity))} />
       <PersonCard role="Manuela" year={3} x={1530}
-        opacity={hold(frame, s(c.manuela), timeline[0].duration)} />
+        opacity={hold(frame, s(c.manuela), s(timing.seconds))} />
       <div style={{ position: "absolute", left: 1110, top: 208, display: "flex", gap: 20 }}>
         <div style={{ opacity: hold(frame, s(c.liquidity), s(c.manuela)) }}>
           <SpeechChip icon="invoice">Geld &amp; Rechnungen</SpeechChip>
@@ -46,17 +45,13 @@ export const TimmyQuestionScene = ({ frame, mouth, timing }: Props) => (
   </Office>
 );
 
-export const HandoffScene = ({ frame, mouth, timing }: Props) => (
-  <Office frame={timing.start + frame}>
-    <PositionedFigure role="Timmy" x={positions.Timmy} frame={timing.start + frame} expression="listen" />
-    <PositionedFigure role="Manuela" x={positions.Manuela} frame={timing.start + frame}
-      expression="smile" gesture="explain" gestureAt={timing.start + 9} mouth={mouth} />
-    <Reveal frame={frame} at={s(cue.handoff.liquidity)} style={{ position: "absolute", top: 173, left: 1430 }}>
-      <Card style={{
-        padding: "13px 22px", fontSize: 43, fontWeight: 800, display: "flex", gap: 15,
-        alignItems: "center", borderLeft: `8px solid ${colors.teal}`,
-      }}><Icon name="cash" size={58} /> Liquidität</Card>
-    </Reveal>
-    <ChapterTransition frame={frame} at={timing.duration - 13} direction="out" />
-  </Office>
-);
+export const ManuelaInOffice = ({ frame, mouth, timing }: Props) => {
+  const officeFrame = timing.start + frame;
+  return (
+    <Office frame={officeFrame}>
+      <PositionedFigure role="Timmy" x={positions.Timmy} frame={officeFrame} expression="listen" />
+      <PositionedFigure role="Manuela" x={positions.Manuela} frame={officeFrame}
+        expression="smile" gesture="explain" gestureAt={timing.start} mouth={mouth} />
+    </Office>
+  );
+};
