@@ -36,7 +36,7 @@ python3 scripts/prepare-lf9-audio.py lf9-originals --studio-cue 0.09 --cuts lf9-
 
 ## Veröffentlichen und herunterladen
 
-Das geprüfte Gesamtvideo liegt als [MP4 im GitHub Release](https://github.com/linusfietz/Projektkompetenz/releases/download/lf9-01-03/LF9_01_03_Gesamt.mp4). Für Änderungen am Video rendere die aktualisierte Komposition `LF9-01-03-Gesamt` und lade das MP4 als Asset eines GitHub Releases hoch. Der lokale Exportordner `out/` bleibt in `.gitignore`.
+Für das geprüfte Gesamtvideo ist der GitHub-Release-Tag `lf9-01-03` vorgesehen. Der [MP4-Download](https://github.com/linusfietz/Projektkompetenz/releases/download/lf9-01-03/LF9_01_03_Gesamt.mp4) wird mit der Veröffentlichung des Assets verfügbar. Für Änderungen am Video rendere die aktualisierte Komposition `LF9-01-03-Gesamt` und lade das MP4 als Asset eines GitHub Releases hoch. Der lokale Exportordner `out/` bleibt in `.gitignore`.
 
 Für weitere Kapitel werden Originalaufnahmen, bereinigte Audiodateien und Timing gemeinsam mit den Kompositionen versioniert. Die Studio-Dateien gehören in einen Abschnittsordner unter `public/lf9-audio/`. Die MP4-Exporte gehören als Assets in GitHub Releases.
 
