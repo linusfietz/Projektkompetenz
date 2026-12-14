@@ -152,7 +152,7 @@ def main():
     if not 0 <= args.studio_cue < len(tracks[2]) / SAMPLE_RATE:
         parser.error("Die Studio-Marke muss innerhalb der geschnittenen Aufnahme 02.1 Manuela liegen.")
 
-    output = ROOT / "public/lf9-private"
+    output = ROOT / "public/lf9-audio/01-03"
     exports = ROOT / "out"
     output.mkdir(parents=True, exist_ok=True)
     exports.mkdir(parents=True, exist_ok=True)

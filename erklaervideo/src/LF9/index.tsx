@@ -18,13 +18,14 @@ const scenes: Record<string, ComponentType<SceneProps>> = {
   "07": BalanceScene, "08": GapScene, "09": MeasuresScene, "10": FundingScene,
 };
 
-const audioPath = (leaf: string) => staticFile(`lf9-private/${leaf}`);
+const audioDirectory = "lf9-audio/01-03";
+const audioPath = (leaf: string) => staticFile(`${audioDirectory}/${leaf}`);
 const nominalTimeline = makeTimeline();
-const audioError = "LF9-Ton fehlt. Originalaufnahmen und geprüfte Übergangsmarke mit scripts/prepare-lf9-audio.py importieren.";
+const audioError = "LF9-Ton fehlt. Prüfe, ob die Audio- und Timing-Dateien aus public/lf9-audio/01-03 im Checkout enthalten sind.";
 
 const calculateMetadata: CalculateMetadataFunction<FilmProps> = async ({ props, isRendering }) => {
   const files = new Set(getStaticFiles().map(({ name }) => name));
-  if (!files.has("lf9-private/timing.json") || !files.has("lf9-private/01-10.wav")) {
+  if (!files.has(`${audioDirectory}/timing.json`) || !files.has(`${audioDirectory}/01-10.wav`)) {
     if (isRendering) throw new Error(audioError);
     return {};
   }
@@ -40,7 +41,7 @@ const calculateMetadata: CalculateMetadataFunction<FilmProps> = async ({ props, 
         track.mouth.length === Math.ceil(track.samples * fps / sampleRate))) ||
     !Number.isFinite(audio.studioCueSeconds) || audio.studioCueSeconds < 0 ||
     audio.studioCueSeconds >= audio.tracks[2].samples / sampleRate) {
-    throw new Error("LF9-Timing passt nicht zu den neun Aufnahmen. Audioimport erneut ausführen.");
+    throw new Error("LF9-Timing passt nicht zu den neun Aufnahmen. Prüfe timing.json und die zugehörigen Audiodateien im Checkout.");
   }
 
   const section = makeTimeline(audio.tracks, props.first, props.last);

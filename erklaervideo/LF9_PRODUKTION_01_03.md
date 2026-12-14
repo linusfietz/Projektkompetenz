@@ -2,9 +2,15 @@
 
 Die Gesamtkomposition beginnt in der Buchhaltung und endet nach den Maßnahmen und liquiden Reserven. Der kurze Antwortsatz aus Szene 01.3 ist gestrichen. Auf Timmys Frage folgt direkt die Aufnahme mit Manuelas Definition. Sie beginnt im Büro. Auf dem Einsatz von „Liquidität bedeutet Zahlungsfähigkeit“ beginnt die Überblendung ins Lernstudio. Die Tonspur läuft dabei durch.
 
-## Originalaufnahmen lokal ablegen
+## Remotion Studio nach dem Pull
 
-Lege die Aufnahmen in `erklaervideo/lf9-originals/` ab. Verwende die Namen aus dieser Tabelle. Der Import akzeptiert die üblichen Unicode-Varianten von Umlauten.
+Starte Remotion Studio im Projektordner `erklaervideo`. Nach einem frischen Checkout brauchst du einmalig `npm ci`. Wähle im Studio `LF9-01-03-Gesamt`. Der Ton und das Timing werden direkt aus dem Checkout geladen.
+
+```bash
+npm run dev -- --host=0.0.0.0 --port=3000
+```
+
+Die neun Originale liegen in [lf9-originals](lf9-originals) und werden in dieser Reihenfolge verwendet.
 
 | Nr. | Aufnahme |
 |---:|---|
@@ -18,27 +24,21 @@ Lege die Aufnahmen in `erklaervideo/lf9-originals/` ab. Verwende die Namen aus d
 | 8 | `03.1 Manuela.m4a` |
 | 9 | `03.1 Erzähler.m4a` |
 
-Bei zwei Versionen des ersten Erzählerclips hat die bereinigte WAV-Datei Vorrang. FFmpeg filtert die übrigen Aufnahmen moderat und gleicht die Lautheit an. Die Originale bleiben erhalten. Nach dem Abhören können führende und abschließende Leerstellen über eine lokale JSON-Datei angegeben werden. `--cuts` akzeptiert je interner Szenen-ID das Paar aus Start- und Endzeit in Sekunden der Quelldatei. Die Zuordnung steht in [recordings.json](src/LF9/recordings.json).
+## Audiodateien und Timing
 
-Ermittle die Marke für „Liquidität bedeutet Zahlungsfähigkeit“ in Sekunden ab Beginn der **geschnittenen** Aufnahme `02.1 Manuela.m4a`. Liegt der Einsatz direkt am Anfang, ist die Marke `0`. Setze für `STUDIO_CUE` den abgehörten Wert ein.
+[public/lf9-audio/01-03](public/lf9-audio/01-03) enthält die bereinigten Einzelspuren und alle Abschnittsmischungen in Stereo bei 48 kHz. Die [Timing-Datei](public/lf9-audio/01-03/timing.json) enthält Sample- und Framegrenzen, Mundformen und die Marke für den Übergang ins Lernstudio. Die Endgrenzen sind exklusiv. [cuts.json](lf9-originals/cuts.json) hält den Schnitt der Originalaufnahmen fest. Die Zuordnung von Aufnahmen zu Szenen steht in [recordings.json](src/LF9/recordings.json).
 
-```bash
-python3 scripts/prepare-lf9-audio.py lf9-originals --studio-cue "$STUDIO_CUE"
-npm run dev -- --host=0.0.0.0 --port=3000
-```
-
-Der Import schreibt Einzelaufnahmen und Abschnittsmischungen nach `public/lf9-private/`. Dort dokumentiert `timing.json` die exakten Samplegrenzen und die zugehörigen Bildgrenzen. Die Endgrenzen sind exklusiv. Der Ton wird bei 48 kHz samplegenau zusammengefügt. Bildgrenzen werden auf den nächsten Frame bei 30 fps gelegt. Die übrigen Einblendungen nutzen Drehbuchmarken, die sich mit der gemessenen Szenendauer skalieren. Ihre Wortgenauigkeit muss nach dem Import anhand der echten Aufnahmen geprüft werden.
-
-## Export aus dem Projektordner
+Bei einer Änderung am Ton lassen sich die Dateien mit FFmpeg neu erzeugen. Die Angabe für `--studio-cue` ist in Sekunden ab Beginn der geschnittenen Aufnahme `02.1 Manuela.m4a`.
 
 ```bash
-npx remotion render LF9-01-Einleitung out/LF9_01_Einleitung.mp4
-npx remotion render LF9-02-Liquiditaet out/LF9_02_Liquiditaet.mp4
-npx remotion render LF9-03-Finanzierungsluecken out/LF9_03_Finanzierungsluecken.mp4
-npx remotion render LF9-01-03-Gesamt out/LF9_01_03_Gesamt.mp4
+python3 scripts/prepare-lf9-audio.py lf9-originals --studio-cue 0.09 --cuts lf9-originals/cuts.json
 ```
 
-Die Renderbefehle setzen den erfolgreichen Audioimport voraus. Die zusammenhängende Stereo-Tonspur liegt danach auch unter `out/LF9_01_03_Tonspur.wav`. Alle drei lokalen Audio- und Ausgabeordner stehen in `.gitignore`.
+## Veröffentlichen und herunterladen
+
+Das geprüfte Gesamtvideo liegt als [MP4 im GitHub Release](https://github.com/linusfietz/Projektkompetenz/releases/download/lf9-01-03/LF9_01_03_Gesamt.mp4). Für Änderungen am Video rendere die aktualisierte Komposition `LF9-01-03-Gesamt` und lade das MP4 als Asset eines GitHub Releases hoch. Der lokale Exportordner `out/` bleibt in `.gitignore`.
+
+Für weitere Kapitel werden Originalaufnahmen, bereinigte Audiodateien und Timing gemeinsam mit den Kompositionen versioniert. Die Studio-Dateien gehören in einen Abschnittsordner unter `public/lf9-audio/`. Die MP4-Exporte gehören als Assets in GitHub Releases.
 
 ## Produktionsstand
 
@@ -46,7 +46,7 @@ Die visuellen Szenen orientieren sich am bereitgestellten Produktionsauftrag und
 
 Für diesen Schnitt wurden die neun Originalaufnahmen importiert und mit dem Word-Skript abgeglichen. Die lokale Spracherkennung bestätigt „Liquidität bedeutet Zahlungsfähigkeit“ als ersten Satz in Aufnahme 04. Die Überblendung beginnt 90 ms nach dem geschnittenen Aufnahmebeginn. Die Marke basiert auf dem gemessenen Sprachsignal. Die übrigen Einblendungen sind anhand des Drehbuchs gesetzt und an die Aufnahmedauern angepasst. Eine vollständige manuelle Hör- und Synchronkontrolle steht aus.
 
-Die zusammenhängende WAV-Tonspur misst rund −16 LUFS integriert bei −1,10 dBTP. Schnittliste, Samplegrenzen und die bereinigten WAV-Dateien bleiben mitsamt den vertonten Exporten im privaten Arbeitsbereich.
+Die zusammenhängende WAV-Tonspur misst rund −16 LUFS integriert bei −1,10 dBTP.
 
 ### Offener Abgleich der Januarzahl
 
